@@ -11,12 +11,20 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "03-cobranca-recorrente-e9-gestao",
+    titulo: "Cobrança recorrente no E9 Gestão: geração em lote, baixa automática e controle de inadimplência",
+    resumo: "Empresas com muitos clientes recorrentes perdem horas emitindo cobranças manualmente e ainda ficam sem visibilidade real de quem pagou. O E9 Gestão automatiza a geração em lote, a baixa e o acompanhamento de inadimplência — tudo integrado ao financeiro.",
+    data: "2026-05-21",
+    tag: "Gestão Financeira",
+    destaque: true,
+  },
+  {
     slug: "02-conciliacao-bancaria-e9-gestao",
     titulo: "Conciliação bancária no E9 Gestão: como funciona na prática",
     resumo: "Conciliar extrato bancário consome horas toda semana para quem faz manualmente. O E9 Gestão automatiza o cruzamento, oferece atalhos para os casos que precisam de ação humana e integra diretamente com os principais bancos.",
     data: "2026-05-15",
     tag: "Gestão Financeira",
-    destaque: true,
+    destaque: false,
   },
   {
     slug: "01-dre-desatualizada",
