@@ -110,6 +110,43 @@ const fluxos = [
   },
 ];
 
+const faqItems = [
+  {
+    pergunta: "O que é classificação contábil dinâmica e por que ela importa?",
+    resposta: "Classificação contábil dinâmica significa que cada operação — emissão de NF-e, pagamento ou recebimento — gera o lançamento contábil automaticamente no mesmo momento, sem etapa posterior de reclassificação. O resultado prático é uma DRE disponível em tempo real durante todo o mês, sem processo de fechamento demorado.",
+  },
+  {
+    pergunta: "Quais documentos fiscais o E9 Gestão emite?",
+    resposta: "O E9 Gestão emite NF-e (nota fiscal de produto), NFS-e (nota fiscal de serviço, ambiente nacional), NFC-e, CT-e (conhecimento de transporte) e MDF-e (manifesto de documentos). Também realiza captura automática de NF-e de fornecedores via DF-e e gera o arquivo SPED Fiscal.",
+  },
+  {
+    pergunta: "Quais bancos têm integração com o E9 Gestão?",
+    resposta: "O E9 Gestão tem integração de conciliação bancária com Bradesco, Itaú, Banco do Brasil e Sicoob. O sistema importa extratos, identifica e concilia automaticamente os títulos, e processa retornos de cobrança.",
+  },
+  {
+    pergunta: "O E9 Gestão funciona para quais segmentos de empresa?",
+    resposta: "O sistema atende empresas com operações complexas em serviços recorrentes, produção de eventos, indústria, holdings, agronegócio, educação e grupos multiempresa. É indicado para operações com alto volume transacional, múltiplos setores integrados ou demandas fiscais e contábeis avançadas.",
+  },
+  {
+    pergunta: "É possível personalizar o sistema para processos específicos do meu negócio?",
+    resposta: "Sim. O E9 Gestão suporta módulos verticais desenvolvidos para processos únicos — como módulo equino, módulo RFID e módulo de ordem de serviço. Esses módulos são integrados ao núcleo do ERP na mesma base de dados, sem sistemas paralelos ou integrações frágeis.",
+  },
+  {
+    pergunta: "Como funciona o fluxo de compras no E9 Gestão?",
+    resposta: "O ciclo começa com a solicitação de material, passa por cotação multi-fornecedor (RFQ), aprovação do pedido de compra e recebimento. A NF-e do fornecedor é capturada automaticamente via DF-e, o estoque é baixado e o título é gerado no contas a pagar — tudo sem digitação manual.",
+  },
+];
+
+const schemaFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ pergunta, resposta }) => ({
+    "@type": "Question",
+    name: pergunta,
+    acceptedAnswer: { "@type": "Answer", text: resposta },
+  })),
+};
+
 const schemaJson = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -137,6 +174,7 @@ export default function GestaoPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }} />
       <Header />
       <main className="flex-1">
 
@@ -791,6 +829,43 @@ export default function GestaoPage() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section className="bg-white py-20 px-4 sm:px-6">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#005792] mb-4">
+                <span className="w-6 h-px bg-[#005792]" />
+                Perguntas frequentes
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+                Dúvidas sobre o E9 Gestão
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {faqItems.map(({ pergunta, resposta }) => (
+                <details
+                  key={pergunta}
+                  className="group bg-slate-50 border border-slate-100 rounded-2xl px-6 py-5 hover:border-[#005792]/20 hover:bg-white transition-colors"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
+                    <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                      {pergunta}
+                    </span>
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white border border-slate-200 group-open:bg-[#005792]/10 group-open:border-[#005792]/20 flex items-center justify-center transition-colors">
+                      <svg className="h-3 w-3 text-slate-400 group-open:text-[#005792] group-open:rotate-180 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="mt-4 text-slate-500 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                    {resposta}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

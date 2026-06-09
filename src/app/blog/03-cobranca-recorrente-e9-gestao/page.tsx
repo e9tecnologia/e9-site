@@ -7,6 +7,10 @@ import imgContasReceber from "./contas-a-receber.png";
 export const metadata: Metadata = {
   title: "Cobrança recorrente no E9 Gestão: geração em lote, baixa automática e controle de inadimplência — E9 Blog",
   description: "Empresas com muitos clientes recorrentes perdem horas emitindo cobranças manualmente e sem visibilidade de quem pagou. Veja como o E9 Gestão automatiza esse processo do início ao fim.",
+  alternates: { canonical: "https://e9.com.br/blog/03-cobranca-recorrente-e9-gestao" },
+  openGraph: {
+    images: [{ url: "https://e9.com.br/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function Post() {
@@ -16,6 +20,8 @@ export default function Post() {
       tag="Gestão Financeira"
       data="2026-05-21"
       leitura="7 min"
+      slug="03-cobranca-recorrente-e9-gestao"
+      autor="Raphael Calazans"
       resumo="Empresas com muitos clientes recorrentes perdem horas emitindo cobranças manualmente e ainda ficam sem visibilidade real de quem pagou. O E9 Gestão automatiza a geração em lote, a baixa e o acompanhamento de inadimplência — tudo integrado ao financeiro."
     >
 

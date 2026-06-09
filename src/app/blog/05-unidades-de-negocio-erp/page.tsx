@@ -6,6 +6,10 @@ import BlogPostLayout from "@/components/BlogPostLayout";
 export const metadata: Metadata = {
   title: "Multi-empresa no ERP: como gerenciar vários CNPJs em uma única plataforma — E9 Blog",
   description: "Grupos com matriz e filiais, holdings, franqueados — cada empresa com seu CNPJ, sua DRE e seu financeiro, mas compartilhando cadastros e centralizados numa única plataforma.",
+  alternates: { canonical: "https://e9.com.br/blog/05-unidades-de-negocio-erp" },
+  openGraph: {
+    images: [{ url: "https://e9.com.br/images/blog/multi-empresa-multiplas-telas.jpg", width: 1200, height: 630 }],
+  },
 };
 
 export default function Post() {
@@ -15,6 +19,8 @@ export default function Post() {
       tag="Gestão Empresarial"
       data="2026-06-02"
       leitura="6 min"
+      slug="05-unidades-de-negocio-erp"
+      autor="Raphael Calazans"
       resumo="Grupos com matriz e filiais, holdings, redes de franquias — cada empresa com seu próprio CNPJ, sua própria DRE e seu financeiro independente, mas todas centralizadas numa única plataforma com cadastros que podem ser compartilhados."
 
     >

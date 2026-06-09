@@ -5,6 +5,10 @@ import BlogPostLayout from "@/components/BlogPostLayout";
 export const metadata: Metadata = {
   title: "Por que a DRE da sua empresa está sempre desatualizada — E9 Blog",
   description: "A maioria das empresas descobre os resultados do mês 15 dias depois que ele terminou. Entenda por que isso acontece e como a classificação contábil dinâmica resolve.",
+  alternates: { canonical: "https://e9.com.br/blog/01-dre-desatualizada" },
+  openGraph: {
+    images: [{ url: "https://e9.com.br/images/blog/dre-por-periodo.png", width: 1240, height: 720 }],
+  },
 };
 
 export default function Post() {
@@ -14,6 +18,8 @@ export default function Post() {
       tag="Gestão Financeira"
       data="2026-05-13"
       leitura="6 min"
+      slug="01-dre-desatualizada"
+      autor="Thiago Pastore"
       resumo="A maioria das empresas descobre os resultados do mês 15 dias depois que ele terminou. Isso não é inevitável — é uma consequência de como o sistema foi construído."
     >
       <p>

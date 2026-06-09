@@ -10,6 +10,8 @@ interface Props {
   data: string;
   leitura: string;
   resumo: string;
+  slug: string;
+  autor: string;
   cover?: string;
   coverAlt?: string;
   children: React.ReactNode;
@@ -21,6 +23,8 @@ export default function BlogPostLayout({
   data,
   leitura,
   resumo,
+  slug,
+  autor,
   cover,
   coverAlt,
   children,
@@ -32,8 +36,53 @@ export default function BlogPostLayout({
     year: "numeric",
   });
 
+  const canonicalUrl = `https://e9.com.br/blog/${slug}`;
+
+  const schemaBlogPosting = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: titulo,
+    description: resumo,
+    datePublished: data,
+    dateModified: data,
+    url: canonicalUrl,
+    inLanguage: "pt-BR",
+    image: cover ? `https://e9.com.br${cover}` : "https://e9.com.br/og-image.png",
+    author: {
+      "@type": "Person",
+      name: autor,
+      worksFor: { "@type": "Organization", name: "E9 Tecnologia", url: "https://e9.com.br" },
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "E9 Tecnologia",
+      url: "https://e9.com.br",
+      logo: { "@type": "ImageObject", url: "https://e9.com.br/logo-enove.png" },
+    },
+    keywords: tag,
+    isPartOf: { "@type": "Blog", name: "Blog E9 Tecnologia", url: "https://e9.com.br/blog" },
+  };
+
+  const schemaBreadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home",        item: "https://e9.com.br" },
+      { "@type": "ListItem", position: 2, name: "Blog",        item: "https://e9.com.br/blog" },
+      { "@type": "ListItem", position: 3, name: titulo,        item: canonicalUrl },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaBlogPosting) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaBreadcrumb) }}
+      />
       <Header />
       <main className="flex-1">
 
@@ -60,9 +109,18 @@ export default function BlogPostLayout({
             <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-6">
               {titulo}
             </h1>
-            <p className="text-white/70 text-lg leading-relaxed border-l-4 border-cyan-400/50 pl-5">
+            <p className="text-white/70 text-lg leading-relaxed border-l-4 border-cyan-400/50 pl-5 mb-6">
               {resumo}
             </p>
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-full bg-cyan-400/20 border border-cyan-400/30 flex items-center justify-center flex-shrink-0">
+                <span className="text-cyan-300 text-[10px] font-black">{autor.split(" ").map((n) => n[0]).join("").slice(0, 2)}</span>
+              </div>
+              <div className="text-sm text-white/60">
+                <span className="text-white/80 font-semibold">{autor}</span>
+                {" · "}E9 Tecnologia
+              </div>
+            </div>
           </div>
         </section>
 

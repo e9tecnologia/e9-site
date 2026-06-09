@@ -12,6 +12,43 @@ import CasesSection from "@/components/CasesSection";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
+const faqItems = [
+  {
+    pergunta: "O que é o E9 Gestão?",
+    resposta: "O E9 Gestão é uma plataforma ERP desenvolvida e mantida pela E9 Tecnologia desde 2003. Reúne módulos de financeiro, fiscal, contabilidade, estoque, produção, vendas e RFID em uma única base de dados — sem integrações externas entre módulos.",
+  },
+  {
+    pergunta: "O E9 Gestão funciona para empresas com múltiplos CNPJs?",
+    resposta: "Sim. O sistema suporta múltiplos CNPJs em uma única instância, além de operações via CPF e unidades de negócio dentro de um mesmo CNPJ. Cada entidade tem financeiro e contabilidade independentes, mas compartilha cadastros e oferece visão consolidada do grupo.",
+  },
+  {
+    pergunta: "Como funciona a integração bancária?",
+    resposta: "O E9 Gestão importa o extrato bancário, identifica automaticamente os movimentos já lançados e executa a conciliação. Movimentos não reconhecidos ficam em fila para ação manual. O sistema suporta Bradesco, Itaú, Banco do Brasil e Sicoob.",
+  },
+  {
+    pergunta: "O que é classificação contábil dinâmica?",
+    resposta: "É o mecanismo pelo qual cada operação financeira ou fiscal — emissão de NF-e, pagamento, recebimento — gera o lançamento contábil automaticamente no mesmo momento, sem etapa separada de reclassificação. Com isso, a DRE fica disponível em tempo real durante todo o mês.",
+  },
+  {
+    pergunta: "O E9 Gestão tem módulo de RFID?",
+    resposta: "Sim. O módulo de RFID e rastreabilidade usa identificação por radiofrequência com coletores Android para automatizar inventário, rastreamento de ordens de serviço no chão de fábrica e controle logístico — tudo integrado ao ERP sem sistemas paralelos.",
+  },
+  {
+    pergunta: "Desde quando a E9 Tecnologia está no mercado?",
+    resposta: "A E9 Tecnologia foi fundada em 2003 e mantém o desenvolvimento do E9 Gestão com código próprio desde então. O suporte é feito pela mesma equipe que desenvolve o sistema, sem scripts de atendimento.",
+  },
+];
+
+const schemaFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ pergunta, resposta }) => ({
+    "@type": "Question",
+    name: pergunta,
+    acceptedAnswer: { "@type": "Answer", text: resposta },
+  })),
+};
+
 export const metadata: Metadata = {
   title: "E9 Tecnologia — Plataforma ERP para Operações Empresariais",
   description:
@@ -43,6 +80,10 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
+      />
       <Header />
       <main className="flex-1">
 
@@ -70,7 +111,44 @@ export default function Home() {
         {/* 8 — Cases */}
         <CasesSection />
 
-        {/* 9 — CTA final */}
+        {/* 9 — FAQ */}
+        <section className="bg-slate-50 py-20 px-4 sm:px-6">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#005792] mb-4">
+                <span className="w-6 h-px bg-[#005792]" />
+                Perguntas frequentes
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+                Dúvidas sobre o E9 Gestão
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {faqItems.map(({ pergunta, resposta }) => (
+                <details
+                  key={pergunta}
+                  className="group bg-white border border-slate-100 rounded-2xl px-6 py-5 hover:border-[#005792]/20 transition-colors"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
+                    <span className="font-bold text-slate-900 text-sm sm:text-base leading-snug">
+                      {pergunta}
+                    </span>
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-slate-100 group-open:bg-[#005792]/10 flex items-center justify-center transition-colors">
+                      <svg className="h-3 w-3 text-slate-400 group-open:text-[#005792] group-open:rotate-180 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="mt-4 text-slate-500 text-sm leading-relaxed border-t border-slate-50 pt-4">
+                    {resposta}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 10 — CTA final */}
         <section className="relative py-28 px-4 sm:px-6 overflow-hidden" style={{background: "linear-gradient(135deg, #003f6b 0%, #005792 60%, #006aaf 100%)"}}>
           <div className="absolute inset-0 grid-overlay" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_50%_50%,rgba(255,203,5,0.06),transparent)]" />

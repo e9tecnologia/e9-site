@@ -10,6 +10,10 @@ import imgMultiplos from "./multiplos_nxn.png";
 export const metadata: Metadata = {
   title: "Conciliação bancária no E9 Gestão: como funciona na prática — E9 Blog",
   description: "Entenda como o E9 Gestão automatiza a conciliação bancária com identificação automática, ações em lote, sugestões avançadas e integração com os principais bancos.",
+  alternates: { canonical: "https://e9.com.br/blog/02-conciliacao-bancaria-e9-gestao" },
+  openGraph: {
+    images: [{ url: "https://e9.com.br/og-image.png", width: 1200, height: 630 }],
+  },
 };
 
 export default function Post() {
@@ -19,6 +23,8 @@ export default function Post() {
       tag="Gestão Financeira"
       data="2026-05-15"
       leitura="7 min"
+      slug="02-conciliacao-bancaria-e9-gestao"
+      autor="Raphael Calazans"
       resumo="Conciliar extrato bancário consome horas toda semana para quem faz manualmente. O E9 Gestão automatiza o cruzamento, oferece atalhos para os casos que precisam de ação humana e integra diretamente com os principais bancos."
     >
 

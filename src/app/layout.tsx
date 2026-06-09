@@ -48,6 +48,34 @@ export const metadata: Metadata = {
   ],
 };
 
+const schemaSoftware = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "E9 Gestão",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: "https://e9.com.br/gestao",
+  description: "Plataforma ERP para gestão financeira, fiscal, estoque, produção, RFID e automação bancária. Desenvolvida e mantida pela E9 Tecnologia desde 2003.",
+  inLanguage: "pt-BR",
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "BRL",
+    availability: "https://schema.org/InStock",
+    seller: { "@type": "Organization", name: "E9 Tecnologia", url: "https://e9.com.br" },
+  },
+  featureList: [
+    "Gestão financeira e conciliação bancária automática",
+    "Emissão de NF-e, NFS-e e documentos fiscais",
+    "Controle de estoque e produção",
+    "Rastreabilidade com RFID",
+    "Cobrança recorrente e automação de boletos",
+    "DRE em tempo real com classificação contábil dinâmica",
+    "Gestão multi-empresa e multi-CNPJ",
+  ],
+  softwareVersion: "Atual",
+  provider: { "@type": "Organization", name: "E9 Tecnologia", url: "https://e9.com.br" },
+};
+
 const schemaOrg = {
   "@context": "https://schema.org",
   "@type": ["Organization", "LocalBusiness"],
@@ -92,6 +120,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaSoftware) }}
         />
       </head>
       <body className="min-h-screen flex flex-col">
