@@ -121,11 +121,14 @@ export default function HeroERP() {
 
               <Image
                 src="/images/equipe01.jpg"
-                alt="Equipe E9 Tecnologia — gestão empresarial"
+                alt="Gestora financeira analisando relatórios com o E9 Gestão"
                 fill
                 className="object-cover"
                 priority
               />
+
+              {/* Tint de marca — alinha a foto à paleta azul da E9 */}
+              <div className="absolute inset-0 bg-[#005792]/10 mix-blend-multiply" />
 
               {/* Overlay gradiente suave na base */}
               <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent" />
