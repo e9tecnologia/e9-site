@@ -8,12 +8,12 @@ import {
   CubeIcon, BuildingOffice2Icon, UserGroupIcon,
   PuzzlePieceIcon, CheckCircleIcon, ArrowRightIcon,
   LinkIcon, RectangleStackIcon, ShoppingCartIcon,
-  ChartBarIcon,
+  ArrowsRightLeftIcon,
 } from "@heroicons/react/24/outline";
 
 export const metadata: Metadata = {
   title: "E9 Gestão — ERP Completo: Financeiro, Fiscal, Contábil e Operacional",
-  description: "Plataforma ERP com classificação contábil dinâmica, integração fiscal nativa, automação financeira e módulos customizados. Para empresas com operação complexa.",
+  description: "ERP com financeiro, fiscal e contábil integrados, integração bancária por remessa e API, e módulos sob medida. Para empresas com operação complexa.",
 };
 
 const modulos = [
@@ -21,19 +21,19 @@ const modulos = [
     icon: BanknotesIcon,
     color: "#005792",
     titulo: "Financeiro",
-    itens: ["Contas a pagar e a receber", "Fluxo de caixa em tempo real", "Conciliação bancária", "Budget e Forecast", "Boleto e cobrança integrados", "Retenções de impostos"],
+    itens: ["Contas a pagar e a receber", "Caixa, bancos e fluxo de caixa por conta", "Conciliação bancária com sugestões", "Cartão corporativo e reembolso", "Boleto e Pix de cobrança", "Retenções de impostos"],
   },
   {
     icon: DocumentTextIcon,
     color: "#0369a1",
     titulo: "Fiscal e Documentos",
-    itens: ["NF-e (produto)", "NFS-e — emissão nacional", "NFC-e, CT-e, MDF-e", "SPED Fiscal", "Captura automática DF-e", "Certificado digital A1"],
+    itens: ["NF-e (produto)", "NFS-e — emissão nacional", "Entrada de notas por XML e manifestação", "SPED Fiscal", "Captura automática DF-e", "Certificado digital A1"],
   },
   {
     icon: BuildingLibraryIcon,
     color: "#047857",
     titulo: "Contabilidade",
-    itens: ["Classificação contábil dinâmica", "DRE em tempo real", "Balancete e DFC", "Plano de contas configurável", "Encerramento de período", "Lançamentos integrados"],
+    itens: ["Classificação contábil dinâmica", "Balancete e razão", "De-para do contador", "Plano de contas configurável", "Encerramento de período", "Lançamentos integrados"],
   },
   {
     icon: CubeIcon,
@@ -48,10 +48,10 @@ const modulos = [
     itens: ["Orçamento e proposta", "Pedido de venda", "Faturamento com NF-e", "Contratos recorrentes", "Faturamento automático", "Boleto e título automáticos"],
   },
   {
-    icon: ChartBarIcon,
+    icon: ArrowsRightLeftIcon,
     color: "#dc2626",
-    titulo: "Gestão Orçamentária",
-    itens: ["Budget por CC e projeto", "Forecast periódico", "Realizado vs. planejado", "Análise de desvios"],
+    titulo: "Integração Bancária",
+    itens: ["Remessa e retorno", "Pagamento por API (Banco do Brasil)", "Boleto, Pix e extrato por API (Banco do Brasil)", "Conciliação OFX com sugestões", "Comprovante no lançamento", "Seu banco tem API? Integração sob medida"],
   },
   {
     icon: BuildingOffice2Icon,
@@ -92,36 +92,36 @@ const fluxos = [
       "XML da NF-e capturado via DF-e",
       "Baixa automática no estoque",
       "Título no Contas a Pagar",
-      "Remessa bancária → retorno → baixa automática",
+      "Pagamento por remessa ou API → confirmação do banco → baixa do título",
     ],
     nota: "A NF-e do fornecedor é capturada automaticamente — sem digitação manual.",
   },
   {
     titulo: "Conciliação Bancária",
     passos: [
-      "Importação do extrato bancário",
+      "Extrato por OFX ou pela API do Banco do Brasil",
       "Sistema identifica movimentos já lançados",
-      "Conciliação automática dos títulos",
+      "O sistema sugere a correspondência e o financeiro confirma, inclusive vários pagamentos para um mesmo título",
       "Movimentos não reconhecidos: conciliação manual",
       "Lançamento contábil automático",
       "Fluxo de caixa atualizado",
     ],
-    nota: "Bancos suportados: Bradesco, Itaú, Banco do Brasil, Sicoob.",
+    nota: "Bancos com que trabalhamos: Banco do Brasil, Bradesco, Inter, Itaú e Sicoob. Seu banco tem API? Avaliamos e integramos sob medida.",
   },
 ];
 
 const faqItems = [
   {
     pergunta: "O que é classificação contábil dinâmica e por que ela importa?",
-    resposta: "Classificação contábil dinâmica significa que cada operação — emissão de NF-e, pagamento ou recebimento — gera o lançamento contábil automaticamente no mesmo momento, sem etapa posterior de reclassificação. O resultado prático é uma DRE disponível em tempo real durante todo o mês, sem processo de fechamento demorado.",
+    resposta: "Classificação contábil dinâmica significa que cada operação — emissão de NF-e, pagamento ou recebimento — gera o lançamento contábil automaticamente no mesmo momento, sem etapa posterior de reclassificação. O resultado prático: a contabilidade acompanha a operação, e o fechamento vira conferência, não retrabalho.",
   },
   {
     pergunta: "Quais documentos fiscais o E9 Gestão emite?",
-    resposta: "O E9 Gestão emite NF-e (nota fiscal de produto), NFS-e (nota fiscal de serviço, ambiente nacional), NFC-e, CT-e (conhecimento de transporte) e MDF-e (manifesto de documentos). Também realiza captura automática de NF-e de fornecedores via DF-e e gera o arquivo SPED Fiscal.",
+    resposta: "O E9 Gestão emite NF-e e NFS-e (padrão nacional e padrões municipais) e gera o SPED Fiscal. Também captura e manifesta as NF-e recebidas de fornecedores e aceita entrada por XML.",
   },
   {
     pergunta: "Quais bancos têm integração com o E9 Gestão?",
-    resposta: "O E9 Gestão tem integração de conciliação bancária com Bradesco, Itaú, Banco do Brasil e Sicoob. O sistema importa extratos, identifica e concilia automaticamente os títulos, e processa retornos de cobrança.",
+    resposta: "Trabalhamos com Banco do Brasil, Bradesco, Inter, Itaú e Sicoob. Pagamentos e cobrança saem por arquivo de remessa e retorno e, com o Banco do Brasil, também pela API: pagamentos, boletos, Pix de cobrança e extrato. A conciliação usa o extrato OFX e sugere a correspondência com os lançamentos. Seu banco tem API? Avaliamos e integramos sob medida.",
   },
   {
     pergunta: "O E9 Gestão funciona para quais segmentos de empresa?",
@@ -129,7 +129,7 @@ const faqItems = [
   },
   {
     pergunta: "É possível personalizar o sistema para processos específicos do meu negócio?",
-    resposta: "Sim. O E9 Gestão suporta módulos verticais desenvolvidos para processos únicos — como módulo equino, módulo RFID e módulo de ordem de serviço. Esses módulos são integrados ao núcleo do ERP na mesma base de dados, sem sistemas paralelos ou integrações frágeis.",
+    resposta: "Sim. O E9 Gestão suporta módulos verticais desenvolvidos para processos únicos — como ordem de serviço e rastreio em chão de fábrica, sob projeto. Esses módulos são integrados ao núcleo do ERP na mesma base de dados, sem sistemas paralelos ou integrações frágeis.",
   },
   {
     pergunta: "Como funciona o fluxo de compras no E9 Gestão?",
@@ -163,8 +163,8 @@ const schemaJson = {
   },
   "featureList": [
     "Classificação contábil dinâmica",
-    "Integração fiscal NF-e NFS-e CT-e MDF-e",
-    "Automação financeira bancária",
+    "Emissão de NF-e e NFS-e e SPED Fiscal",
+    "Integração bancária por remessa e API",
     "Gestão multiempresa",
     "Módulos verticais customizados",
   ],
@@ -210,10 +210,10 @@ export default function GestaoPage() {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 mb-9">
                 {[
                   "Financeiro, fiscal e contábil integrados",
-                  "NF-e, NFS-e, NFC-e, CT-e e MDF-e",
+                  "NF-e, NFS-e e SPED Fiscal",
                   "Classificação contábil dinâmica",
-                  "Baixa automática de documentos fiscais",
-                  "DRE e Balancete em tempo real",
+                  "Integração bancária: remessa, retorno e API",
+                  "Contabilização integrada, balancete e razão",
                   "Controle de estoque e almoxarifado",
                   "Multi-CNPJ, CPF e unidades de negócio",
                   "Módulos verticais customizados",
@@ -255,7 +255,7 @@ export default function GestaoPage() {
                 <div className="relative overflow-hidden rounded-b-2xl shadow-2xl border border-white/10 border-t-0">
                   <Image
                     src="/images/e9gestao-dashboard.png"
-                    alt="Dashboard E9 Gestão — DRE e fluxo de caixa em tempo real"
+                    alt="Tela do E9 Gestão — financeiro e contabilidade integrados"
                     width={640}
                     height={420}
                     className="w-full object-cover object-top"
@@ -272,7 +272,7 @@ export default function GestaoPage() {
                 {/* Floating badge DRE */}
                 <div className="absolute -top-4 -right-4 bg-[#002f52] border border-cyan-500/30 rounded-xl px-3 py-2 shadow-xl">
                   <p className="text-[10px] text-slate-400">Contabilidade</p>
-                  <p className="text-sm font-bold text-cyan-400">DRE em tempo real</p>
+                  <p className="text-sm font-bold text-cyan-400">Lançada na origem</p>
                 </div>
               </div>
             </div>
@@ -311,8 +311,8 @@ export default function GestaoPage() {
                     { step: "Faturamento: NF-e emitida e transmitida à Sefaz", auto: false },
                     { step: "Baixa automática do estoque",              auto: true  },
                     { step: "Título gerado no Contas a Receber",        auto: true  },
-                    { step: "Boleto gerado e enviado ao cliente",       auto: true  },
-                    { step: "Retorno bancário: pagamento confirmado",   auto: false },
+                    { step: "Boleto ou Pix de cobrança: remessa ou API do Banco do Brasil", auto: true  },
+                    { step: "Retorno do banco ou consulta pela API: pagamento confirmado", auto: false },
                     { step: "Baixa automática do título",               auto: true  },
                     { step: "Lançamento contábil de receita",           auto: true  },
                   ].map((item, i) => (
@@ -348,9 +348,9 @@ export default function GestaoPage() {
                     { step: "NF-e do fornecedor capturada automaticamente (DF-e)", auto: true  },
                     { step: "Título gerado no Contas a Pagar",                     auto: true  },
                     { step: "Aprovação por alçada (se configurada)",               auto: false },
-                    { step: "Remessa bancária gerada (CNAB)",                      auto: false },
-                    { step: "Arquivo enviado ao banco",                            auto: false },
-                    { step: "Retorno do banco: pagamento confirmado",              auto: false },
+                    { step: "Envio ao banco: remessa (CNAB) ou API do Banco do Brasil", auto: false },
+                    { step: "Liberação no banco, por quem tem alçada",              auto: false },
+                    { step: "Retorno ou confirmação pela API: pagamento confirmado", auto: false },
                     { step: "Baixa automática do título",                          auto: true  },
                     { step: "Lançamento contábil de despesa",                      auto: true  },
                   ].map((item, i) => (
@@ -371,7 +371,7 @@ export default function GestaoPage() {
                   Pagamentos avulsos: lançamento direto com opção de anexar comprovante. Banco retorna confirmação → baixa automática.
                 </p>
                 <p className="mt-2 text-xs text-slate-400">
-                  <span className="text-amber-500 font-semibold">Nota:</span> hoje o envio do arquivo de remessa ao banco é feito pelo portal do banco. Integração via API bancária está em desenvolvimento — eliminará essa etapa manual.
+                  <span className="text-amber-500 font-semibold">Dois caminhos:</span> arquivo de remessa e retorno, que continua disponível, ou API, hoje com o Banco do Brasil. Pela API, o pagamento sai do sistema, você autoriza no banco e, quando o banco confirma, o título baixa com o comprovante no lançamento.
                 </p>
               </div>
             </div>
@@ -383,7 +383,7 @@ export default function GestaoPage() {
             >
               <p className="text-xs font-black uppercase tracking-widest text-cyan-400 mb-1">CONTABILIDADE</p>
               <p className="text-base font-bold mb-1">Ambos os fluxos geram lançamentos contábeis automaticamente</p>
-              <p className="text-white/55 text-sm">DRE · Balancete · DFC — atualizados em tempo real, sem reclassificação manual</p>
+              <p className="text-white/55 text-sm">Balancete, razão e fechamento a partir dos mesmos lançamentos, sem reclassificação manual</p>
             </div>
           </div>
         </section>
@@ -399,7 +399,7 @@ export default function GestaoPage() {
                 Tudo que sua operação precisa
               </h2>
               <p className="text-slate-400 max-w-xl mx-auto">
-                Oito módulos funcionando de forma integrada. As informações financeiras, fiscais, operacionais e contábeis conversam em tempo real.
+                Oito módulos funcionando de forma integrada. As informações financeiras, fiscais, operacionais e contábeis conversam entre si.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -459,7 +459,7 @@ export default function GestaoPage() {
                   {[
                     {
                       titulo: "DRE e Balancete sempre atualizados",
-                      desc: "Qualquer lançamento financeiro ou fiscal reflete na DRE em tempo real — sem esperar o fechamento mensal.",
+                      desc: "Cada lançamento financeiro ou fiscal já entra na contabilidade — sem esperar o fechamento mensal.",
                     },
                     {
                       titulo: "Não existe fechamento demorado",
@@ -467,7 +467,7 @@ export default function GestaoPage() {
                     },
                     {
                       titulo: "Financeiro e contábil nunca dessincronizados",
-                      desc: "O saldo do financeiro bate com o contábil porque nascem do mesmo movimento. Zero conciliação manual entre os dois.",
+                      desc: "O saldo do financeiro bate com o contábil porque nascem do mesmo movimento.",
                     },
                     {
                       titulo: "Parametrização por empresa",
@@ -492,13 +492,9 @@ export default function GestaoPage() {
                 <div className="bg-[#002f52] border border-white/10 rounded-2xl p-6 shadow-2xl">
                   <div className="flex items-center justify-between mb-5">
                     <div>
-                      <p className="text-xs font-bold text-slate-300 uppercase tracking-wider">DRE — Maio 2026</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">Atualizado agora</p>
+                      <p className="text-xs font-bold text-slate-300 uppercase tracking-wider">DRE · exemplo</p>
+                      <p className="text-[10px] text-slate-500 mt-0.5">Valores fictícios</p>
                     </div>
-                    <span className="flex items-center gap-1.5 text-xs text-green-400 font-semibold">
-                      <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                      Tempo real
-                    </span>
                   </div>
 
                   <div className="space-y-2">
@@ -632,8 +628,8 @@ export default function GestaoPage() {
                       desc: "Emissão para ambiente nacional. Retenções de imposto calculadas automaticamente na emissão.",
                     },
                     {
-                      titulo: "CT-e e MDF-e",
-                      desc: "Conhecimento de transporte e manifesto de documentos para operações logísticas.",
+                      titulo: "NF-e recebidas",
+                      desc: "Captura, manifestação e entrada por XML das notas de fornecedores.",
                     },
                     {
                       titulo: "Captura DF-e automática",
@@ -660,7 +656,7 @@ export default function GestaoPage() {
                 {[
                   {
                     label: "Sefaz",
-                    sub: "NF-e, CT-e, MDF-e",
+                    sub: "NF-e",
                     color: "bg-blue-50 border-blue-200",
                     text: "text-blue-700",
                   },
@@ -672,7 +668,7 @@ export default function GestaoPage() {
                   },
                   {
                     label: "Bancos",
-                    sub: "Bradesco, Itaú, BB, Sicoob",
+                    sub: "BB, Bradesco, Inter, Itaú, Sicoob · remessa e API",
                     color: "bg-[#005792]/6 border-[#005792]/15",
                     text: "text-[#005792]",
                   },
@@ -681,18 +677,6 @@ export default function GestaoPage() {
                     sub: "Gerenciado por empresa",
                     color: "bg-green-50 border-green-200",
                     text: "text-green-700",
-                  },
-                  {
-                    label: "WhatsApp",
-                    sub: "Cobrança integrada",
-                    color: "bg-emerald-50 border-emerald-200",
-                    text: "text-emerald-700",
-                  },
-                  {
-                    label: "E-commerce",
-                    sub: "Pedidos integrados",
-                    color: "bg-violet-50 border-violet-200",
-                    text: "text-violet-700",
                   },
                 ].map((item) => (
                   <div
@@ -758,10 +742,9 @@ export default function GestaoPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-10 pt-8 border-t border-white/10 grid sm:grid-cols-3 gap-4 text-center">
+              <div className="mt-10 pt-8 border-t border-white/10 grid sm:grid-cols-2 gap-4 text-center">
                 {[
-                  { exemplo: "Módulo Equino", desc: "Cadastro de equinos, genealogia, venda de embriões" },
-                  { exemplo: "Módulo RFID", desc: "Inventário automatizado, rastreabilidade de produção" },
+                  { exemplo: "Chão de fábrica", desc: "Apontamento por aproximação, coletor, balança e etiquetas, sob projeto" },
                   { exemplo: "Módulo OS", desc: "Ordem de serviço com faturamento e contrato integrados" },
                 ].map((ex) => (
                   <div key={ex.exemplo}>
