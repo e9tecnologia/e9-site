@@ -11,12 +11,20 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "08-pagamentos-api-banco-do-brasil",
+    titulo: "Pagar e receber pela API do Banco do Brasil: o banco movimenta, o ERP sabe o porquê",
+    resumo: "No banco, um pagamento ou um recebimento é uma linha no extrato. No E9 Gestão, tem nota, cliente ou fornecedor, anexo e histórico. Com a API do Banco do Brasil, você paga e cobra direto do sistema, sem digitar duas vezes.",
+    data: "2026-12-07",
+    tag: "Gestão Financeira",
+    destaque: true,
+  },
+  {
     slug: "05-unidades-de-negocio-erp",
     titulo: "Multi-empresa no ERP: como gerenciar vários CNPJs em uma única plataforma",
     resumo: "Grupos com matriz e filiais, holdings, redes de franquias — cada empresa com seu próprio CNPJ, sua própria DRE e seu financeiro independente, mas todas centralizadas numa única plataforma com cadastros compartilhados.",
     data: "2026-06-02",
     tag: "Gestão Empresarial",
-    destaque: true,
+    destaque: false,
   },
   {
     slug: "03-cobranca-recorrente-e9-gestao",
