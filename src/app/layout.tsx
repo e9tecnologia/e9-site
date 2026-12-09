@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import RegistrarOrigem from "@/components/RegistrarOrigem";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -64,7 +65,7 @@ const schemaSoftware = {
     seller: { "@type": "Organization", name: "E9 Tecnologia", url: "https://e9.com.br" },
   },
   featureList: [
-    "Gestão financeira e conciliação bancária automática",
+    "Gestão financeira e conciliação bancária facilitada",
     "Emissão de NF-e, NFS-e e documentos fiscais",
     "Controle de estoque e produção",
     "Rastreabilidade com RFID",
@@ -128,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen flex flex-col">
         {children}
+        <RegistrarOrigem />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-0M8PD9WK72"
           strategy="afterInteractive"

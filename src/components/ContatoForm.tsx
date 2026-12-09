@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { lerOrigem } from "@/lib/origem";
 
 interface Props {
   tipo?: "proposta" | "contato" | "parceiro";
@@ -19,7 +20,7 @@ export default function ContatoForm({ tipo = "contato" }: Props) {
       const res = await fetch("/api/contato", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, tipo }),
+        body: JSON.stringify({ ...data, tipo, origem: lerOrigem(), pagina: window.location.pathname }),
       });
       setStatus(res.ok ? "ok" : "error");
     } catch {
@@ -143,7 +144,7 @@ export default function ContatoForm({ tipo = "contato" }: Props) {
       </div>
 
       {status === "error" && (
-        <p className="text-red-600 text-sm">Ocorreu um erro. Tente novamente ou envie um e-mail para contato@e9.com.br.</p>
+        <p role="alert" className="text-red-600 text-sm">Não conseguimos enviar. Tente novamente ou escreva para contato@e9.com.br.</p>
       )}
 
       <button
@@ -153,6 +154,7 @@ export default function ContatoForm({ tipo = "contato" }: Props) {
       >
         {status === "loading" ? "Enviando..." : tipo === "proposta" ? "Solicitar proposta" : tipo === "parceiro" ? "Quero ser parceiro" : "Enviar mensagem"}
       </button>
+      <p className="text-xs text-slate-500 text-center">Usamos seus dados para responder ao seu contato.</p>
     </form>
   );
 }
