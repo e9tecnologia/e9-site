@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { Resend } from "resend";
 import type { Origem } from "@/lib/origem";
+import { registrarNoZoho } from "@/lib/zoho";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -122,6 +123,19 @@ export async function POST(req: NextRequest) {
       console.error("Falha no envio do formulário:", error.name, error.message);
       return NextResponse.json({ error: "Falha no envio." }, { status: 502 });
     }
+
+    // CRM depois da resposta: se o Zoho falhar, o e-mail já chegou.
+    after(() =>
+      registrarNoZoho({
+        nome,
+        email,
+        empresa,
+        telefone: linha(body.telefone, 40),
+        titulo,
+        descricao: [mensagem, campos, origem].join("\n\n"),
+        origem: body.origem ?? {},
+      }).catch((err) => console.error("Falha no Zoho:", err.message))
+    );
 
     return NextResponse.json({ ok: true });
   } catch (err) {
