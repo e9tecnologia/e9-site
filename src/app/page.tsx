@@ -23,7 +23,7 @@ const faqItems = [
   },
   {
     pergunta: "Como funciona a integração bancária?",
-    resposta: "O E9 Gestão importa o extrato bancário, identifica automaticamente os movimentos já lançados e executa a conciliação. Movimentos não reconhecidos ficam em fila para ação manual. O sistema suporta Bradesco, Itaú, Banco do Brasil e Sicoob.",
+    resposta: "O extrato entra no E9 Gestão de duas formas: pelo arquivo OFX, que você baixa no banco e importa, ou direto por integração via API, hoje com o Banco do Brasil. O sistema sugere a correspondência com os lançamentos, tem atalhos para conciliar vários de uma vez, e o que não for reconhecido é conciliado manualmente. Pagamentos e cobranças saem por arquivo ou por API. Trabalhamos com Banco do Brasil, Bradesco, Inter, Itaú e Sicoob.",
   },
   {
     pergunta: "O que é classificação contábil dinâmica?",

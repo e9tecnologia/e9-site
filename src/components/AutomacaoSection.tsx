@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 
 const recursos = [
   {
-    titulo: "Conciliação Bancária Automática",
-    desc: "Extratos importados e conciliados automaticamente com o contas a receber e pagar — sem conferência manual linha a linha.",
+    titulo: "Conciliação Bancária Facilitada",
+    desc: "Extrato por arquivo OFX ou direto por API, com sugestões de correspondência com o contas a receber e pagar e atalhos para o que se repete.",
   },
   {
     titulo: "Classificação Contábil em Tempo Real",
@@ -73,7 +73,7 @@ export default function AutomacaoSection() {
               Seu financeiro no piloto automático
             </h2>
             <p className="text-slate-400 text-lg leading-relaxed mb-10">
-              O E9 automatiza a operação financeira de ponta a ponta — da conciliação bancária à classificação contábil dinâmica em tempo real, sem retrabalho entre departamentos.
+              O E9 integra a operação financeira de ponta a ponta — da conciliação bancária à classificação contábil dinâmica em tempo real, sem retrabalho entre departamentos.
             </p>
 
             <div className="space-y-5">

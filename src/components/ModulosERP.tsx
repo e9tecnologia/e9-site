@@ -54,7 +54,7 @@ const modulos = [
   {
     icon: BuildingLibraryIcon,
     titulo: "Integração Bancária",
-    desc: "Conciliação bancária automatizada, remessas de pagamento e retornos de cobrança processados diretamente no ERP — sem dupla operação.",
+    desc: "Conciliação bancária com sugestões, remessas de pagamento e retornos de cobrança processados diretamente no ERP — sem dupla operação.",
     cor: "#ffcb05",
   },
   {

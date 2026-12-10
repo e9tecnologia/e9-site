@@ -15,8 +15,8 @@ const cases = [
   },
   {
     resultado: "-80% de retrabalho",
-    titulo: "Conciliação bancária automática",
-    desc: "Financeiro de distribuidora com 3 bancos passou de 4h/dia de conciliação manual para processamento automático em minutos.",
+    titulo: "Conciliação bancária facilitada",
+    desc: "Financeiro de distribuidora com 3 bancos passou de 4h/dia de conciliação manual para minutos, com extrato importado, sugestões do sistema e atalhos.",
     tags: ["Bancário", "Financeiro", "Automação"],
     metrica: "3",
     metricaLabel: "Bancos integrados",

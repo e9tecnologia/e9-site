@@ -37,7 +37,7 @@ export default function Post() {
             </Link>
             ,{" "}
             <Link href="/blog/02-conciliacao-bancaria-e9-gestao" className="underline font-semibold hover:text-amber-900">
-              conciliar o banco automaticamente
+              conciliar o banco com sugestões do sistema
             </Link>{" "}
             e{" "}
             <Link href="/blog/03-cobranca-recorrente-e9-gestao" className="underline font-semibold hover:text-amber-900">

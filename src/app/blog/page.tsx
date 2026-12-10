@@ -37,7 +37,7 @@ const posts = [
   {
     slug: "02-conciliacao-bancaria-e9-gestao",
     titulo: "Conciliação bancária no E9 Gestão: como funciona na prática",
-    resumo: "Conciliar extrato bancário consome horas toda semana para quem faz manualmente. O E9 Gestão automatiza o cruzamento, oferece atalhos para os casos que precisam de ação humana e integra diretamente com os principais bancos.",
+    resumo: "Conciliar extrato bancário consome horas toda semana para quem faz manualmente. O E9 Gestão sugere o cruzamento, oferece atalhos para os casos que precisam de ação humana e integra diretamente com os principais bancos.",
     data: "2026-05-15",
     tag: "Gestão Financeira",
     destaque: false,

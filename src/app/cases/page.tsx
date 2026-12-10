@@ -14,10 +14,10 @@ const cases = [
     segmento: "Indústria",
     titulo: "Gestão fiscal e financeira multi-CNPJ",
     desafio: "Empresa industrial com múltiplos CNPJs precisava unificar o controle fiscal, financeiro e de estoque em uma única plataforma, eliminando retrabalho entre sistemas.",
-    solucao: "Implantação do E9 Gestão com módulos multi-empresa, emissão de NF-e e CT-e integrados ao financeiro e conciliação bancária automatizada.",
+    solucao: "Implantação do E9 Gestão com módulos multi-empresa, emissão de NF-e e CT-e integrados ao financeiro e conciliação bancária com sugestões.",
     resultados: [
       "Emissão fiscal unificada para todos os CNPJs",
-      "Conciliação bancária sem operação manual",
+      "Conciliação bancária com sugestões do sistema",
       "Relatórios gerenciais consolidados por empresa",
     ],
     badge: "E9 Gestão",
@@ -62,7 +62,7 @@ const cases = [
     segmento: "Distribuição",
     titulo: "Volume fiscal em operação logística",
     desafio: "Distribuidora com alto volume de documentos fiscais (NF-e, CT-e, MDF-e) precisava de uma solução robusta integrada à operação logística e ao financeiro.",
-    solucao: "Sistema fiscal integrado com emissão de NF-e, CT-e e MDF-e diretamente no fluxo de expedição, com conciliação financeira automática.",
+    solucao: "Sistema fiscal integrado com emissão de NF-e, CT-e e MDF-e diretamente no fluxo de expedição, com conciliação bancária facilitada.",
     resultados: [
       "Milhões de documentos processados sem falhas",
       "Integração entre fiscal, logística e financeiro",
