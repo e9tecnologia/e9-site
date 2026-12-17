@@ -326,6 +326,10 @@ na API do Banco do Brasil`}</pre>
       ))}
 
       <p>
+        Antes do pagamento, a nota de compra precisa entrar no sistema: veja como funciona a{" "}
+        <Link href="/blog/09-captura-automatica-nfe-nfse">captura de NF-e e NFS-e e a manifestação do destinatário</Link>.
+      </p>
+      <p>
         Veja também como o <Link href="/gestao">E9 Gestão</Link> integra financeiro, fiscal e contábil.
       </p>
     </BlogPostLayout>

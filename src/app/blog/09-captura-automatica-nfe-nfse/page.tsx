@@ -9,7 +9,7 @@ import imgEntrada from "./04-entrada-lista.jpg";
 import imgPercurso from "./percurso-captura-manifestacao.gif";
 
 export const metadata: Metadata = {
-  title: "Captura de NF-e e NFS-e e manifestação | E9 Gestão",
+  title: "Captura de NF-e e NFS-e e manifestação",
   description:
     "NF-e e NFS-e emitidas contra o seu CNPJ, cancelamento e manifestação do destinatário (inclusive desconhecer a nota) no E9 Gestão. Veja como funciona.",
   alternates: { canonical: "https://e9.com.br/blog/09-captura-automatica-nfe-nfse" },

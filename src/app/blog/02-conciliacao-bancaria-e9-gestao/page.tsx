@@ -345,6 +345,10 @@ export default function Post() {
         O E9 Gestão sugere o cruzamento, oferece atalhos para os casos que precisam de ação humana e mantém tudo dentro do mesmo sistema que processa movimentações financeiras, fiscal e contabilidade. Se a sua empresa ainda faz isso no braço, vale ver como funciona na prática.
       </p>
 
+      <p>
+        Antes da conciliação, a compra começa na nota: veja a{" "}
+        <Link href="/blog/09-captura-automatica-nfe-nfse">captura de NF-e e NFS-e e a manifestação do destinatário</Link>.
+      </p>
     </BlogPostLayout>
   );
 }
