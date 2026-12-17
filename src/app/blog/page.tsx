@@ -11,12 +11,20 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "09-captura-automatica-nfe-nfse",
+    titulo: "NF-e e NFS-e recebidas: captura automática, cancelamento e manifestação do destinatário",
+    resumo: "As notas emitidas contra o CNPJ da sua empresa chegam por e-mail, por portal de prefeitura, ou não chegam. Veja como o E9 Gestão captura a NF-e e a NFS-e, mostra a situação de cada uma (inclusive a cancelada) e permite responder à SEFAZ sobre a NF-e, até dizer que não reconhece a operação.",
+    data: "2026-12-17",
+    tag: "Gestão Fiscal",
+    destaque: true,
+  },
+  {
     slug: "08-pagamentos-api-banco-do-brasil",
     titulo: "Pagar e receber pela API do Banco do Brasil: o banco movimenta, o ERP sabe o porquê",
     resumo: "No banco, um pagamento ou um recebimento é uma linha no extrato. No E9 Gestão, tem nota, cliente ou fornecedor, anexo e histórico. Com a API do Banco do Brasil, você paga e cobra direto do sistema, sem digitar duas vezes.",
     data: "2026-12-07",
     tag: "Gestão Financeira",
-    destaque: true,
+    destaque: false,
   },
   {
     slug: "05-unidades-de-negocio-erp",
@@ -56,6 +64,7 @@ const tagColors: Record<string, string> = {
   "Gestão Financeira":  "bg-[#005792]/8 text-[#005792]",
   "Gestão Empresarial": "bg-violet-50 text-violet-700",
   "Financeiro":         "bg-sky-50 text-sky-700",
+  "Gestão Fiscal":      "bg-emerald-50 text-emerald-700",
 };
 
 export default function BlogPage() {

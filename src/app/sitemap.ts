@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 
 const blogPosts: { slug: string; date: string }[] = [
+  { slug: "09-captura-automatica-nfe-nfse",    date: "2026-12-17" },
   { slug: "08-pagamentos-api-banco-do-brasil",  date: "2026-12-07" },
   { slug: "07-rfid-ordens-de-servico",         date: "2026-06-20" },
   { slug: "06-documentos-fiscais-nfe-nfse",    date: "2026-06-10" },
